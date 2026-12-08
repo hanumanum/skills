@@ -31,7 +31,7 @@ Read this file first. Read linked files only when that step starts.
 | Chunking | Heading-aware; sentence-split on Armenian `։` (U+0589), not ASCII `.`; embedder tokenizer; ~300–400 tokens; 10–15% overlap; store URI + heading path + chunk index |
 | Re-ingest | Upsert by source URI + content hash; skip unchanged; replace changed |
 | Retrieval | Hybrid (pgvector + Postgres FTS `simple`); return text + URI + heading + score; no reranker |
-| Schema changes | Alembic migrations only |
+| Schema changes | Alembic migrations only. Keep [docs/data-model.md](templates/docs-data-model.md) in the generated repo in sync |
 | Tests | TDD. Unit + integration. Run relevant tests after **every** code change. CI uses `EMBEDDING_MODEL=fake` |
 | Logging | Verbose progress to **stderr** by default (crawl, waits, embed cache vs download, store, search). JSON/MCP on stdout. `--quiet` hides INFO. Never log tokens. See [logging.md](logging.md) |
 | Ops | docker-compose, `.env.example`, GitHub Actions, OpenAPI, `GET /health` |
@@ -73,14 +73,14 @@ Copy and track:
 RAG+MCP progress:
 - [ ] 0. Interview
 - [ ] 1. git init + .gitignore
-- [ ] 2. docs/ + README
+- [ ] 2. docs/ + README + data-model.md, ingestion.md, rag-mcp.md stubs
 - [ ] 3. Compose, Dockerfile, pyproject, .env.example (bound source)
 - [ ] 4. Sample source → propose models → WAIT for confirm
-- [ ] 5. TDD: RAG tables + domain models via Alembic
-- [ ] 6. Chunking + embeddings + upsert ingest CLI
+- [ ] 5. TDD: RAG tables + domain models via Alembic; complete docs/data-model.md
+- [ ] 6. Chunking + embeddings + upsert ingest CLI; fill docs/ingestion.md
 - [ ] 7. Webpage HTTP ingest (only if source is webpage)
 - [ ] 8. Hybrid retrieval
-- [ ] 9. MCP stdio + HTTP + CLI for search/fetch/list_sources
+- [ ] 9. MCP stdio + HTTP + CLI for search/fetch/list_sources; fill docs/rag-mcp.md
 - [ ] 10. FastAPI /health + OpenAPI; bearer auth on MCP HTTP and ingest HTTP
 - [ ] 11. GitHub Actions
 - [ ] 12. Cursor rules
@@ -98,7 +98,12 @@ Copy [templates/gitignore](templates/gitignore) to `.gitignore`.
 ### 2. Docs
 
 Create `docs/` and `docs/README.md` from [templates/docs-README.md](templates/docs-README.md).
-Write a root `README.md` (what it is, how to run). Expand both as the system grows.
+Copy [templates/docs-data-model.md](templates/docs-data-model.md) to `docs/data-model.md`
+(RAG tables now; domain section after the user confirms). Copy
+[templates/docs-ingestion.md](templates/docs-ingestion.md) and
+[templates/docs-rag-mcp.md](templates/docs-rag-mcp.md); fill them when ingest
+and MCP exist (project-specific source mapping and tool names). Write a root
+`README.md` (what it is, how to run). Link all three docs from both READMEs.
 
 ### 3. Runtime skeleton
 
@@ -117,7 +122,8 @@ Generate `pyproject.toml` from [stack.md](stack.md). Use **uv**. Package layout 
 
 Fetch a sample (a few pages, files, or records). Infer repeating entities.
 Always include required RAG tables from [schema.md](schema.md). Present columns,
-FKs, indexes. Wait.
+FKs, indexes. Wait. After confirm + migrations, fill `docs/data-model.md` (do
+not leave the domain section as a stub).
 
 ### 5–11. Implement behind tests
 
@@ -138,6 +144,9 @@ Write `.cursor/rules/*.mdc` exactly as in [rules-to-install.md](rules-to-install
 - Ingest, crawl, Armenian chunking: [ingestion.md](ingestion.md)
 - Progress logs: [logging.md](logging.md)
 - Models and Alembic: [schema.md](schema.md)
+- Data model doc template: [templates/docs-data-model.md](templates/docs-data-model.md)
+- Ingestion doc: [templates/docs-ingestion.md](templates/docs-ingestion.md)
+- MCP/RAG doc: [templates/docs-rag-mcp.md](templates/docs-rag-mcp.md)
 - MCP / CLI / HTTP: [mcp-api.md](mcp-api.md)
 - TDD loop: [tdd.md](tdd.md)
 - Project rules to install: [rules-to-install.md](rules-to-install.md)

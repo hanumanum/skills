@@ -2,6 +2,10 @@
 
 Index for this RAG + MCP project. Keep runbooks here as the system grows.
 
+- [Data model](data-model.md) — RAG tables and domain entities
+- [Ingestion](ingestion.md) — crawl/file ingest pipeline
+- [MCP and RAG](rag-mcp.md) — search / fetch / list_sources
+
 ## Local setup
 
 1. Copy `.env.example` to `.env` and set `MCP_API_TOKEN`.

@@ -34,6 +34,7 @@ alwaysApply: false
 - First migration enables `vector`. Chunk embeddings are `vector(1024)` unless
   `EMBEDDING_MODEL` dim is different — then a new revision.
 - FTS on chunks uses text search config `simple`, not `english`.
+- Update `docs/data-model.md` in the same change as the migration.
 ```
 
 ## `.cursor/rules/rag-armenian.mdc`

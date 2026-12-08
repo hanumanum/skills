@@ -38,6 +38,20 @@ Add tables for repeating entities found in the sample (events, people, products,
 articles, …). Keep them separate from chunks. Link with FKs when a document
 describes an entity (`document_id` or `source_uri`).
 
+## docs/data-model.md (required)
+
+After the user confirms models (and after every later migration), write
+[docs/data-model.md](templates/docs-data-model.md) in the generated project:
+
+- RAG tables (always)
+- Domain tables from the interview
+- Mermaid `erDiagram` of FKs
+- Column / key tables
+- How ingest maps source records onto tables
+
+Link it from `docs/README.md`. Keep it in the same change as Alembic revisions.
+Do not leave it as a stub after models exist.
+
 ## Propose-then-wait
 
 Show a markdown table of each relation: columns, types, uniques, FKs, indexes.

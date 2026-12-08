@@ -23,6 +23,10 @@ Implement once; expose three ways.
 
 No `ingest` tool on MCP.
 
+Write the generated project's [docs/rag-mcp.md](templates/docs-rag-mcp.md):
+how a question is embedded (`query:`), hybrid search + RRF, fetch, list_sources,
+and the three transports. Fill it when MCP/search exist.
+
 ## Transports
 
 1. **stdio MCP** — default for Cursor/Claude: `<pkg> mcp` (stdio).

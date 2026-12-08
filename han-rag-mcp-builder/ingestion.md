@@ -34,6 +34,10 @@ delete chunks that disappeared from this URI.
 Log each of those steps to stderr ([logging.md](logging.md)). A crawl must
 not be silent.
 
+Write the generated project's [docs/ingestion.md](templates/docs-ingestion.md)
+from this pipeline (flowchart + env locator + skip/embed/domain steps). Do not
+leave the template placeholders after ingest works.
+
 ## HTTP ingest (webpage source only)
 
 `POST /ingest` JSON `{ "max_pages?", "max_depth?" }` (body optional). Same
