@@ -1,0 +1,24 @@
+# Documentation
+
+Index for this RAG + MCP project. Keep runbooks here as the system grows.
+
+## Local setup
+
+1. Copy `.env.example` to `.env` and set `MCP_API_TOKEN`.
+2. `docker compose up -d db`
+3. `uv sync`
+4. `uv run alembic upgrade head`
+5. Ingest (CLI always; HTTP `POST /ingest` only for webpage sources).
+6. Query via CLI, MCP stdio (`<pkg> mcp`), or HTTP on port 8000.
+
+## HTTP
+
+- `GET /health` — no auth
+- OpenAPI — `/docs`
+- MCP Streamable HTTP — `/mcp` (bearer token)
+- Search / fetch / sources — bearer token
+
+## Notes
+
+Embeddings default to `Metric-AI/armenian-text-embeddings-2-large` (1024-d).
+First run downloads the model into `HF_HOME`.
