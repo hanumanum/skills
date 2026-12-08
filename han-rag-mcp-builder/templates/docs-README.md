@@ -13,6 +13,9 @@ Index for this RAG + MCP project. Keep runbooks here as the system grows.
    `POST /ingest` is webpage-only and uses the same env URL (no body locator).
 6. Query via CLI, MCP stdio (`<pkg> mcp`), or HTTP on port 8000.
 
+Ingest and search print progress to stderr (pages fetched, waits, embed cache
+vs download, stored vs skipped). `--quiet` hides INFO. JSON stays on stdout.
+
 ## HTTP
 
 - `GET /health` — no auth
@@ -23,4 +26,5 @@ Index for this RAG + MCP project. Keep runbooks here as the system grows.
 ## Notes
 
 Embeddings default to `Metric-AI/armenian-text-embeddings-2-large` (1024-d).
-First run downloads the model into `HF_HOME`.
+First run downloads ~2GB into `HF_HOME/hub`. Later runs load from disk
+(`local_files_only`); empty project cache falls back to `~/.cache/huggingface`.

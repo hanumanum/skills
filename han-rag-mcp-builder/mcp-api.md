@@ -48,6 +48,10 @@ require DB for liveness; optional `GET /ready` may check Postgres.
 CLI search/fetch/sources talk to the database directly (no token). HTTP always
 uses the token.
 
+Progress logs go to **stderr** (crawl, delays, embed cache vs download, store,
+search). JSON results stay on stdout. Default is verbose; `--quiet` hides INFO.
+Never log tokens. MCP stdio keeps stdout clean.
+
 ## Auth
 
 Constant-time compare of bearer token to `MCP_API_TOKEN`. Missing/wrong token:

@@ -17,7 +17,8 @@ intentional first fail.
 **Unit** (no Docker): chunking (including `։` vs `.`), RRF fusion, hash skip
 logic, auth header parsing, robots/host allow, CLI parsers (ingest has **no**
 locator argument; reads bound source from env), crawl delay sampler (values in
-[5, 15]; mock `sleep` so tests do not wait).
+[5, 15]; mock `sleep` so tests do not wait), ingest/embed **progress log**
+lines (caplog; see [logging.md](logging.md)).
 
 **Integration** (Postgres from Compose): Alembic from empty DB, upsert/replace
 chunks, hybrid search returns the seeded Armenian fixture, HTTP 401 without

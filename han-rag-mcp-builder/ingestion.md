@@ -31,6 +31,9 @@ Pipeline: fetch bound source → extract text/structure → hash → skip if
 unchanged → chunk → embed with `passage: ` prefix → upsert documents/chunks →
 delete chunks that disappeared from this URI.
 
+Log each of those steps to stderr ([logging.md](logging.md)). A crawl must
+not be silent.
+
 ## HTTP ingest (webpage source only)
 
 `POST /ingest` JSON `{ "max_pages?", "max_depth?" }` (body optional). Same

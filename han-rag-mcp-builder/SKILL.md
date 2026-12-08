@@ -33,6 +33,7 @@ Read this file first. Read linked files only when that step starts.
 | Retrieval | Hybrid (pgvector + Postgres FTS `simple`); return text + URI + heading + score; no reranker |
 | Schema changes | Alembic migrations only |
 | Tests | TDD. Unit + integration. Run relevant tests after **every** code change. CI uses `EMBEDDING_MODEL=fake` |
+| Logging | Verbose progress to **stderr** by default (crawl, waits, embed cache vs download, store, search). JSON/MCP on stdout. `--quiet` hides INFO. Never log tokens. See [logging.md](logging.md) |
 | Ops | docker-compose, `.env.example`, GitHub Actions, OpenAPI, `GET /health` |
 | Auth | HTTP MCP and HTTP ingest: `Authorization: Bearer $MCP_API_TOKEN` from `.env` |
 
@@ -124,6 +125,7 @@ Follow [tdd.md](tdd.md). Then:
 
 - Schema/migrations: [schema.md](schema.md)
 - Ingest/chunking: [ingestion.md](ingestion.md)
+- Progress logs: [logging.md](logging.md)
 - MCP + HTTP + CLI: [mcp-api.md](mcp-api.md)
 
 ### 12. Rules
@@ -134,6 +136,7 @@ Write `.cursor/rules/*.mdc` exactly as in [rules-to-install.md](rules-to-install
 
 - Stack and layout: [stack.md](stack.md)
 - Ingest, crawl, Armenian chunking: [ingestion.md](ingestion.md)
+- Progress logs: [logging.md](logging.md)
 - Models and Alembic: [schema.md](schema.md)
 - MCP / CLI / HTTP: [mcp-api.md](mcp-api.md)
 - TDD loop: [tdd.md](tdd.md)

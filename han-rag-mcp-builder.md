@@ -15,4 +15,4 @@ The agent interviews once (name, source type, locator, crawl bounds if web),
 writes the locator into `.env` as the bound source (CLI ingest has no URL/path
 argument), proposes database models, and waits for confirm before migrations.
 Defaults are locked in the skill: ATE-2-large embeddings, Armenian `։`
-chunking, hybrid search, TDD, bearer-token HTTP.
+chunking, hybrid search, TDD, bearer-token HTTP, verbose stderr progress logs.

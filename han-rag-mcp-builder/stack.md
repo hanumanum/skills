@@ -24,7 +24,8 @@ Crawl (webpage only): `httpx` + `beautifulsoup4` + `robotexclusionrulesparser` (
   src/<pkg>/
     api/          # FastAPI app, /health, OpenAPI, ingest HTTP if webpage
     mcp_server/   # stdio + Streamable HTTP MCP
-    cli.py        # typer or argparse
+    cli.py        # typer; --verbose/--quiet; logs to stderr
+    log.py        # configure_logging; INFO progress on stderr
     ingest/
     chunking/
     embeddings/
@@ -52,7 +53,10 @@ Script entry: `<pkg> = "<pkg>.cli:app"` (Typer).
   expose 8000. Substitute `<pkg>` in the template Dockerfile CMD with the real
   package name.
 - Mount or cache Hugging Face models (`HF_HOME`) so ATE-2 is not re-downloaded
-  every start.
+  every start. Set `os.environ["HF_HOME"]` from settings before loading
+  SentenceTransformer. Try `local_files_only=True` first; download only on
+  cache miss. If the configured cache dir has no `hub/models--*` snapshots,
+  reuse `~/.cache/huggingface`.
 
 ## Config from env
 

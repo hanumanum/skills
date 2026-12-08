@@ -48,6 +48,7 @@ alwaysApply: false
 # Armenian RAG
 
 - Default embedder: `Metric-AI/armenian-text-embeddings-2-large`.
+- Load from `HF_HOME` with `local_files_only=True` first; download only on cache miss.
 - Prefix passages with `passage: `, queries with `query: `. Normalize vectors.
 - Sentence-split on U+0589 `։`. Do not treat ASCII `.` as sentence end.
 - Chunk with the embedder tokenizer, ~300–400 tokens, max 512, 10–15% overlap.
@@ -58,6 +59,8 @@ alwaysApply: false
 - Webpage crawl: one request at a time; random 5–15s `await` between calls.
 - Bound source lives in env (`INGEST_START_URL` or `INGEST_SOURCE_PATH`).
   CLI `ingest` and HTTP `POST /ingest` have no URL/path/dump argument.
+- Log crawl/embed/store/search progress to stderr at INFO. `--quiet` hides it.
+  JSON and MCP stdio stay on stdout. Never log tokens.
 ```
 
 ## `.cursor/rules/mcp-auth.mdc`
