@@ -8,7 +8,9 @@ Index for this RAG + MCP project. Keep runbooks here as the system grows.
 2. `docker compose up -d db`
 3. `uv sync`
 4. `uv run alembic upgrade head`
-5. Ingest (CLI always; HTTP `POST /ingest` only for webpage sources).
+5. Ingest from the bound source in `.env` (`uv run <pkg> ingest`). Webpage:
+   `INGEST_START_URL`. Files / dumps / other: `INGEST_SOURCE_PATH`. HTTP
+   `POST /ingest` is webpage-only and uses the same env URL (no body locator).
 6. Query via CLI, MCP stdio (`<pkg> mcp`), or HTTP on port 8000.
 
 ## HTTP

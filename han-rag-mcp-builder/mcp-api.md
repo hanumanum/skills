@@ -39,7 +39,7 @@ require DB for liveness; optional `GET /ready` may check Postgres.
 ```text
 <pkg> mcp              # stdio
 <pkg> api              # uvicorn HTTP (MCP + REST)
-<pkg> ingest ...
+<pkg> ingest           # bound source from env; no locator argument
 <pkg> search "..."
 <pkg> fetch <id-or-uri>
 <pkg> sources

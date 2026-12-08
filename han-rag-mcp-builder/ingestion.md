@@ -1,21 +1,41 @@
 # Ingest and chunking
 
+## Bound source (always)
+
+Every project is bound to **one** source at scaffold time. The interview
+locator is written to `.env` / `.env.example`. Ingest reads that env. Do **not**
+put a URL, path, dump file, or other locator on the CLI or in the HTTP body.
+
+| Source type | Env locator | Notes |
+| --- | --- | --- |
+| webpage | `INGEST_START_URL` | Caps: `INGEST_MAX_PAGES`, `INGEST_MAX_DEPTH` |
+| files | `INGEST_SOURCE_PATH` | Directory or file |
+| dump | `INGEST_SOURCE_PATH` | SQL / CSV / JSON dump path |
+| other | `INGEST_SOURCE_PATH` (or one extra env named in README) | Still env-only, never CLI |
+
+Also set `INGEST_SOURCE_KIND` to `webpage` \| `files` \| `dump` \| `other`.
+
 ## CLI (always)
 
 ```text
-<pkg> ingest <locator> [--max-pages N] [--max-depth N]
+<pkg> ingest
+<pkg> ingest [--max-pages N] [--max-depth N]
 ```
 
-Locator is a URL or filesystem path. Idempotent: upsert by URI + content hash.
+No positional locator. Optional flags are crawl caps only (webpage); they
+override env, they do not choose a source.
 
-Pipeline: fetch → extract text/structure → hash → skip if unchanged → chunk →
-embed with `passage: ` prefix → upsert documents/chunks → delete chunks that
-disappeared from this URI.
+Idempotent: upsert by URI + content hash.
+
+Pipeline: fetch bound source → extract text/structure → hash → skip if
+unchanged → chunk → embed with `passage: ` prefix → upsert documents/chunks →
+delete chunks that disappeared from this URI.
 
 ## HTTP ingest (webpage source only)
 
-`POST /ingest` JSON `{ "url", "max_pages?", "max_depth?" }`. Same pipeline as
-CLI. Requires `Authorization: Bearer $MCP_API_TOKEN`. Not an MCP tool.
+`POST /ingest` JSON `{ "max_pages?", "max_depth?" }` (body optional). Same
+pipeline as CLI; URL comes from `INGEST_START_URL`. Requires
+`Authorization: Bearer $MCP_API_TOKEN`. Not an MCP tool.
 
 ## Webpage crawl
 
@@ -31,8 +51,13 @@ CLI. Requires `Authorization: Bearer $MCP_API_TOKEN`. Not an MCP tool.
 
 ## Other sources
 
-Files: walk a directory; support `.md`, `.txt`, `.html`, `.pdf` (pypdf) unless
-the user named a narrower set. Recurse unless told not to.
+Files: walk `INGEST_SOURCE_PATH`; support `.md`, `.txt`, `.html`, `.pdf`
+(pypdf) unless the user named a narrower set. Recurse unless told not to.
+
+Dumps: read `INGEST_SOURCE_PATH` (file or directory of dump files). Parse the
+format named in the interview; still upsert by URI + content hash.
+
+Other: use the env locator written at setup. Do not add a CLI locator later.
 
 ## Armenian-aware chunking
 

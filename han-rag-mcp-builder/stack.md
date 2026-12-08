@@ -58,5 +58,9 @@ Script entry: `<pkg> = "<pkg>.cli:app"` (Typer).
 
 See [templates/env.example](templates/env.example). Fail fast if `MCP_API_TOKEN` or `DATABASE_URL` is missing when serving HTTP.
 
+Ingest locator is env-only: `INGEST_START_URL` (webpage) or `INGEST_SOURCE_PATH`
+(files, dumps, other). Settings must load these. CLI/HTTP ingest must not
+require a locator argument.
+
 `EMBEDDING_MODEL=fake` must produce normalized 1024-d vectors without loading
 Hugging Face weights (tests/CI only).

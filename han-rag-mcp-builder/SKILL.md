@@ -25,8 +25,9 @@ Read this file first. Read linked files only when that step starts.
 | Embeddings | `Metric-AI/armenian-text-embeddings-2-large` locally; `query:` / `passage:` prefixes; override via `.env` |
 | Vector dim | 1024 |
 | MCP tools | `search`, `fetch`, `list_sources` only. Ingest is **not** an MCP tool |
+| Source | Bound at setup. Interview locator is written to `.env` and never passed as a CLI or HTTP argument. Webpage → `INGEST_START_URL`; files / dumps / other → `INGEST_SOURCE_PATH` (or the locator env named in [ingestion.md](ingestion.md)). One project, one bound source |
 | Webpage ingest | Bounded same-host crawl: `robots.txt`, max pages, max depth. One request at a time. Random 5–15s wait between requests |
-| Other ingest | CLI only |
+| Other ingest | CLI only (same bound source from env; no locator argument) |
 | Chunking | Heading-aware; sentence-split on Armenian `։` (U+0589), not ASCII `.`; embedder tokenizer; ~300–400 tokens; 10–15% overlap; store URI + heading path + chunk index |
 | Re-ingest | Upsert by source URI + content hash; skip unchanged; replace changed |
 | Retrieval | Hybrid (pgvector + Postgres FTS `simple`); return text + URI + heading + score; no reranker |
@@ -43,11 +44,12 @@ Do not change tables with `CREATE TABLE` in app startup.
 Ask **only** these, in one message. Do not ask stack, embeddings, MCP tools, or ops.
 
 1. **Target directory** and project name
-2. **Source type**: `webpage` | `files` | `other` (user describes)
-3. **Source location**: start URL, path, or other locator
+2. **Source type**: `webpage` | `files` | `dump` | `other` (user describes)
+3. **Source location** (bound into `.env`; never a CLI/HTTP argument): start URL, filesystem path, dump path, or other locator
 4. If webpage: **max_pages** (default 50) and **max_depth** (default 2)
 
-Then generate the repo skeleton (step 1–3 below). Sample the source, infer
+Then generate the repo skeleton (step 1–3 below). Write the locator into
+`.env` and `.env.example` as the bound source. Sample the source, infer
 domain tables **plus** the required RAG tables in [schema.md](schema.md).
 **Show the proposed models and wait.** Do not write migrations until the user
 confirms or edits the model.
@@ -60,6 +62,7 @@ confirms or edits the model.
 4. Write failing tests first for new behavior ([tdd.md](tdd.md)).
 5. Install project Cursor rules from [rules-to-install.md](rules-to-install.md) before handing off.
 6. Prefer copying templates over inventing Docker/CI/gitignore.
+7. Never add a source locator (URL, path, dump) to CLI or HTTP ingest. Bound source lives in env.
 
 ## Workflow
 
@@ -70,7 +73,7 @@ RAG+MCP progress:
 - [ ] 0. Interview
 - [ ] 1. git init + .gitignore
 - [ ] 2. docs/ + README
-- [ ] 3. Compose, Dockerfile, pyproject, .env.example
+- [ ] 3. Compose, Dockerfile, pyproject, .env.example (bound source)
 - [ ] 4. Sample source → propose models → WAIT for confirm
 - [ ] 5. TDD: RAG tables + domain models via Alembic
 - [ ] 6. Chunking + embeddings + upsert ingest CLI
@@ -105,6 +108,8 @@ Copy:
 - [templates/env.example](templates/env.example) → `.env.example` and a local `.env` (untracked)
 - [templates/github-workflows/test.yml](templates/github-workflows/test.yml)
 
+Fill `INGEST_SOURCE_KIND` and the matching locator (`INGEST_START_URL` or
+`INGEST_SOURCE_PATH`) from the interview. Leave unused locator vars empty.
 Generate `pyproject.toml` from [stack.md](stack.md). Use **uv**. Package layout is in stack.md.
 
 ### 4. Infer models

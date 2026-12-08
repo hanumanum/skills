@@ -56,6 +56,8 @@ alwaysApply: false
 - Search is hybrid: pgvector cosine + FTS `simple`, RRF. Return text, uri,
   heading_path, score. No ingest MCP tool.
 - Webpage crawl: one request at a time; random 5–15s `await` between calls.
+- Bound source lives in env (`INGEST_START_URL` or `INGEST_SOURCE_PATH`).
+  CLI `ingest` and HTTP `POST /ingest` have no URL/path/dump argument.
 ```
 
 ## `.cursor/rules/mcp-auth.mdc`
