@@ -55,6 +55,7 @@ alwaysApply: false
 - Upsert by URI + content hash; skip unchanged.
 - Search is hybrid: pgvector cosine + FTS `simple`, RRF. Return text, uri,
   heading_path, score. No ingest MCP tool.
+- Webpage crawl: one request at a time; random 5–15s `await` between calls.
 ```
 
 ## `.cursor/rules/mcp-auth.mdc`

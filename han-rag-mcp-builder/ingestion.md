@@ -22,7 +22,11 @@ CLI. Requires `Authorization: Bearer $MCP_API_TOKEN`. Not an MCP tool.
 - Same host as the start URL only.
 - Honor `robots.txt` (`User-agent: *` and the project user-agent).
 - Cap `max_pages` and `max_depth` (interview defaults 50 and 2).
-- Delay politely (default 0.5s). Strip nav/footer/boilerplate when possible.
+- **One in-flight HTTP request per host.** Do not prefetch in parallel.
+- **Between requests**, `await` a random delay uniformly in **5–15 seconds**
+  (`INGEST_DELAY_MIN_SECONDS` / `INGEST_DELAY_MAX_SECONDS`, defaults 5 and 15).
+  First request may start immediately. Do not use a fixed 0.5s delay.
+- Strip nav/footer/boilerplate when possible.
 - Store canonical URL as `uri`.
 
 ## Other sources

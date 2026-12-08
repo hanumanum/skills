@@ -25,7 +25,7 @@ Read this file first. Read linked files only when that step starts.
 | Embeddings | `Metric-AI/armenian-text-embeddings-2-large` locally; `query:` / `passage:` prefixes; override via `.env` |
 | Vector dim | 1024 |
 | MCP tools | `search`, `fetch`, `list_sources` only. Ingest is **not** an MCP tool |
-| Webpage ingest | Bounded same-host crawl: `robots.txt`, max pages, max depth |
+| Webpage ingest | Bounded same-host crawl: `robots.txt`, max pages, max depth. One request at a time. Random 5–15s wait between requests |
 | Other ingest | CLI only |
 | Chunking | Heading-aware; sentence-split on Armenian `։` (U+0589), not ASCII `.`; embedder tokenizer; ~300–400 tokens; 10–15% overlap; store URI + heading path + chunk index |
 | Re-ingest | Upsert by source URI + content hash; skip unchanged; replace changed |
