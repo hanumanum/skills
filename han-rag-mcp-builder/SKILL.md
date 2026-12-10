@@ -26,7 +26,7 @@ Read this file first. Read linked files only when that step starts.
 | Vector dim | 1024 |
 | MCP tools | `search`, `fetch`, `list_sources` only. Ingest is **not** an MCP tool |
 | Source | Bound at setup. Interview locator is written to `.env` and never passed as a CLI or HTTP argument. Webpage → `INGEST_START_URL`; files / dumps / other → `INGEST_SOURCE_PATH` (or the locator env named in [ingestion.md](ingestion.md)). One project, one bound source |
-| Webpage ingest | Bounded same-host crawl: `robots.txt`, max pages, max depth. One request at a time. Random 5–15s wait between requests |
+| Webpage ingest | Bounded same-host HTML crawl **and** JSON APIs the site uses (SPA XHR). HTML: robots.txt, max pages, max depth, one request, random 5–15s wait. API: paginate collections, same delay; not capped by max_pages. Map JSON to domain tables + RAG documents |
 | Other ingest | CLI only (same bound source from env; no locator argument) |
 | Chunking | Heading-aware; sentence-split on Armenian `։` (U+0589), not ASCII `.`; embedder tokenizer; ~300–400 tokens; 10–15% overlap; store URI + heading path + chunk index |
 | Re-ingest | Upsert by source URI + content hash; skip unchanged; replace changed |
@@ -47,7 +47,9 @@ Ask **only** these, in one message. Do not ask stack, embeddings, MCP tools, or 
 1. **Target directory** and project name
 2. **Source type**: `webpage` | `files` | `dump` | `other` (user describes)
 3. **Source location** (bound into `.env`; never a CLI/HTTP argument): start URL, filesystem path, dump path, or other locator
-4. If webpage: **max_pages** (default 50) and **max_depth** (default 2)
+4. If webpage: **max_pages** (default 50) and **max_depth** (default 2). If
+   listings are a SPA (almost no `<a href>`), ingest the JSON APIs too —
+   paginate every collection; `max_pages` is HTML-only.
 
 Then generate the repo skeleton (step 1–3 below). Write the locator into
 `.env` and `.env.example` as the bound source. Sample the source, infer
@@ -77,7 +79,7 @@ RAG+MCP progress:
 - [ ] 3. Compose, Dockerfile, pyproject, .env.example (bound source)
 - [ ] 4. Sample source → propose models → WAIT for confirm
 - [ ] 5. TDD: RAG tables + domain models via Alembic; complete docs/data-model.md
-- [ ] 6. Chunking + embeddings + upsert ingest CLI; fill docs/ingestion.md
+- [ ] 6. Chunking + embeddings + upsert ingest CLI (HTML + JSON APIs if SPA); fill docs/ingestion.md
 - [ ] 7. Webpage HTTP ingest (only if source is webpage)
 - [ ] 8. Hybrid retrieval
 - [ ] 9. MCP stdio + HTTP + CLI for search/fetch/list_sources; fill docs/rag-mcp.md
@@ -120,7 +122,9 @@ Generate `pyproject.toml` from [stack.md](stack.md). Use **uv**. Package layout 
 
 ### 4. Infer models
 
-Fetch a sample (a few pages, files, or records). Infer repeating entities.
+Fetch a sample (a few pages, files, or records). If webpage, also inspect JS
+(`baseURL`, `/api/...`) or the Network tab for JSON collections and include
+those entities. Infer repeating entities.
 Always include required RAG tables from [schema.md](schema.md). Present columns,
 FKs, indexes. Wait. After confirm + migrations, fill `docs/data-model.md` (do
 not leave the domain section as a stub).

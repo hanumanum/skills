@@ -64,7 +64,8 @@ See [templates/env.example](templates/env.example). Fail fast if `MCP_API_TOKEN`
 
 Ingest locator is env-only: `INGEST_START_URL` (webpage) or `INGEST_SOURCE_PATH`
 (files, dumps, other). Settings must load these. CLI/HTTP ingest must not
-require a locator argument.
+require a locator argument. Webpage JSON APIs: `INGEST_API_ENABLED`,
+`INGEST_API_BASE`, `INGEST_API_LOCALE`, `INGEST_API_PER_PAGE`.
 
 `EMBEDDING_MODEL=fake` must produce normalized 1024-d vectors without loading
 Hugging Face weights (tests/CI only).

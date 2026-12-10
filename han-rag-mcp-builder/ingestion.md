@@ -8,7 +8,7 @@ put a URL, path, dump file, or other locator on the CLI or in the HTTP body.
 
 | Source type | Env locator | Notes |
 | --- | --- | --- |
-| webpage | `INGEST_START_URL` | Caps: `INGEST_MAX_PAGES`, `INGEST_MAX_DEPTH` |
+| webpage | `INGEST_START_URL` | HTML caps: `INGEST_MAX_PAGES`, `INGEST_MAX_DEPTH`. JSON APIs: `INGEST_API_ENABLED`, `INGEST_API_BASE`, `INGEST_API_LOCALE`, `INGEST_API_PER_PAGE` (max_pages does **not** cap API pages) |
 | files | `INGEST_SOURCE_PATH` | Directory or file |
 | dump | `INGEST_SOURCE_PATH` | SQL / CSV / JSON dump path |
 | other | `INGEST_SOURCE_PATH` (or one extra env named in README) | Still env-only, never CLI |
@@ -55,6 +55,14 @@ pipeline as CLI; URL comes from `INGEST_START_URL`. Requires
   First request may start immediately. Do not use a fixed 0.5s delay.
 - Strip nav/footer/boilerplate when possible.
 - Store canonical URL as `uri`.
+- **JSON APIs (required when the UI is an SPA).** If listing pages have almost
+  no `<a href>` and load rows over XHR, discover those endpoints (JS
+  `baseURL` / `/api/...`, Network tab). Ingest **all pages** of each
+  collection (`meta.last_page`). Do **not** apply `INGEST_MAX_PAGES` to API
+  pagination. Send locale cookies/headers if names are otherwise `null`.
+  Upsert domain tables **and** RAG documents (`kind=api`, stable URI per
+  record). Same polite delay between API calls. Disable with
+  `INGEST_API_ENABLED=false`. Document endpoints in `docs/ingestion.md`.
 
 ## Other sources
 

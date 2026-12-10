@@ -9,7 +9,7 @@ Use UUID PKs. Timestamps in UTC.
 
 **sources**
 
-- `id`, `uri` (unique), `kind` (`webpage` | `file` | `dump` | `other`), `content_hash`,
+- `id`, `uri` (unique), `kind` (`webpage` | `api` | `file` | `dump` | `other`), `content_hash`,
   `fetched_at`, `metadata` JSONB
 
 **documents**

@@ -58,6 +58,9 @@ alwaysApply: false
 - Search is hybrid: pgvector cosine + FTS `simple`, RRF. Return text, uri,
   heading_path, score. No ingest MCP tool.
 - Webpage crawl: one request at a time; random 5–15s `await` between calls.
+- If the UI loads records over JSON, ingest those APIs too (paginate to the
+  last page). `INGEST_MAX_PAGES` caps HTML only. Send locale cookies when the
+  API returns null names without them.
 - Bound source lives in env (`INGEST_START_URL` or `INGEST_SOURCE_PATH`).
   CLI `ingest` and HTTP `POST /ingest` have no URL/path/dump argument.
 - Log crawl/embed/store/search progress to stderr at INFO. `--quiet` hides it.

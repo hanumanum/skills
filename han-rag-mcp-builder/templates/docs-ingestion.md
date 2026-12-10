@@ -42,3 +42,5 @@ mapping (link [data-model.md](data-model.md)).
 - Chunking and `passage:` embed; local `HF_HOME` cache
 - Domain parse after RAG upsert
 - Idempotent re-run
+- If the site is an SPA: JSON API pagination, locale cookie, domain+RAG
+  upsert; HTML max_pages does not cap API collections

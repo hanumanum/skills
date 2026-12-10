@@ -18,7 +18,9 @@ Index for this RAG + MCP project. Keep runbooks here as the system grows.
 6. Query via CLI, MCP stdio (`<pkg> mcp`), or HTTP on port 8000.
 
 Ingest and search print progress to stderr (pages fetched, waits, embed cache
-vs download, stored vs skipped). `--quiet` hides INFO. JSON stays on stdout.
+vs download, stored vs skipped, API pages). `--quiet` hides INFO. JSON stays
+on stdout. Webpage projects also paginate JSON APIs the UI uses; HTML
+`INGEST_MAX_PAGES` does not cap those collections.
 
 ## HTTP
 

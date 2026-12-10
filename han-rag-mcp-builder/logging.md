@@ -25,6 +25,9 @@ Log each of these at INFO:
 - Stored upserted|skipped for each URI
 - Queued N new links
 - Finished with visited / upserted / skipped counts
+- Starting API ingest (base URL, locale)
+- Fetching each API page and row counts
+- API ingest finished (fetched / upserted / skipped)
 
 ## Search
 
